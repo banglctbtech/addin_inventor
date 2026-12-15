@@ -1,0 +1,14 @@
+{
+  "partNumber": "{FILENAME}",
+  "description": "",
+  "title": "{FILENAME}",
+  "author": "",
+  "project": "",
+  "customProperties": {
+    "MaVatTu": "",
+    "VatLieu": "{MATERIAL}",
+    "GhiChu": ""
+  },
+  "overwriteExisting": true,
+  "applyToReferencedDocuments": true
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Addin Type="Standard">
+  <ClassId>{B7E4C2A1-8F3D-4E91-9A2B-5C6D7E8F9A0B}</ClassId>
+  <ClientId>{B7E4C2A1-8F3D-4E91-9A2B-5C6D7E8F9A0B}</ClientId>
+  <DisplayName>Kickstart Inventor Tools</DisplayName>
+  <Description>iProperties, xuất BOM Excel, xuất DXF hàng loạt, tạo bản vẽ tự động — Inventor 2026</Description>
+  <Assembly>InventorAddin.dll</Assembly>
+  <LoadOnStartUp>1</LoadOnStartUp>
+  <UserUnloadable>1</UserUnloadable>
+  <Hidden>0</Hidden>
+  <SupportedSoftwareVersionGreaterThan>29..</SupportedSoftwareVersionGreaterThan>
+  <DataVersion>1</DataVersion>
+</Addin>

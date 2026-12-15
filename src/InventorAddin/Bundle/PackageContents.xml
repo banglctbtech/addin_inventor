@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ApplicationPackage
+  SchemaVersion="1.0"
+  AutodeskProduct="Inventor"
+  ProductType="Application"
+  Name="Kickstart Inventor Tools"
+  Description="Add-in Inventor 2026: iProperties, BOM Excel, DXF, tạo bản vẽ"
+  Author="Kickstart"
+  AppVersion="1.0.0"
+  ProductCode="{B7E4C2A1-8F3D-4E91-9A2B-5C6D7E8F9A0B}"
+  UpgradeCode="{B7E4C2A1-8F3D-4E91-9A2B-5C6D7E8F9A0B}">
+
+  <CompanyDetails Name="Kickstart" Url="https://github.com" Email="" />
+
+  <RuntimeRequirements
+    OS="Win64"
+    Platform="Inventor"
+    SeriesMin="R2026"
+    SeriesMax="R2026" />
+
+  <ComponentsDescription>
+    <ComponentEntry
+      AppName="Kickstart Inventor Tools"
+      ModuleName="./Contents/InventorAddin.addin"
+      AppDescription="Kickstart Inventor Tools"
+      LoadOnInventorStartup="True"
+      LoadOnCommandInvocation="False"
+      LoadOnAutoCADStartup="False">
+      <RuntimeRequirements OS="Win64" Platform="Inventor" SeriesMin="R2026" SeriesMax="R2026" />
+    </ComponentEntry>
+  </ComponentsDescription>
+</ApplicationPackage>

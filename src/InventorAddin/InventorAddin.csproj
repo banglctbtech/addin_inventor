@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <OutputType>Library</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <Platforms>x64</Platforms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <!-- COM host (.comhost.dll) is produced on Windows only; Linux compile-check skips it. -->
+    <EnableComHosting Condition="'$(OS)' == 'Windows_NT'">true</EnableComHosting>
+    <RootNamespace>InventorAddin</RootNamespace>
+    <AssemblyName>InventorAddin</AssemblyName>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <!-- ClientId must match .addin / PackageContents -->
+    <AddInClientId>{B7E4C2A1-8F3D-4E91-9A2B-5C6D7E8F9A0B}</AddInClientId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.104.2" />
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
+  </ItemGroup>
+
+  <!-- Real Inventor Interop on Windows machines that have Inventor 2026 installed. -->
+  <ItemGroup Condition="'$(UseInventorStub)' != 'true'">
+    <Reference Include="Autodesk.Inventor.Interop">
+      <HintPath>$(InventorInteropDll)</HintPath>
+      <Private>false</Private>
+      <EmbedInteropTypes>false</EmbedInteropTypes>
+      <SpecificVersion>false</SpecificVersion>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Stub Interop for Linux / CI compile checks. Never ship the stub with the add-in. -->
+  <ItemGroup Condition="'$(UseInventorStub)' == 'true'">
+    <ProjectReference Include="..\..\stubs\InventorInterop.Stub\InventorInterop.Stub.csproj">
+      <Private>true</Private>
+      <ReferenceOutputAssembly>true</ReferenceOutputAssembly>
+    </ProjectReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Config\default-iproperties.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Bundle\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <!-- Exclude stub DLL from the Windows deploy folder when building with real Interop -->
+  <Target Name="WarnIfStub" AfterTargets="Build" Condition="'$(UseInventorStub)' == 'true'">
+    <Warning Text="Building against InventorInterop.Stub — suitable for compile-check only. On a PC with Inventor 2026, rebuild with -p:UseInventorStub=false." />
+  </Target>
+</Project>

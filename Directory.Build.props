@@ -1,0 +1,8 @@
+<Project>
+  <PropertyGroup>
+    <!-- On Linux / CI without Inventor: build against the local stub. On Windows with Inventor installed, set UseInventorStub=false (default when Interop DLL exists). -->
+    <InventorInteropDll Condition="'$(InventorInteropDll)' == ''">C:\Program Files\Autodesk\Inventor 2026\Bin\Public Assemblies\Autodesk.Inventor.Interop.dll</InventorInteropDll>
+    <UseInventorStub Condition="'$(UseInventorStub)' == '' and !Exists('$(InventorInteropDll)')">true</UseInventorStub>
+    <UseInventorStub Condition="'$(UseInventorStub)' == ''">false</UseInventorStub>
+  </PropertyGroup>
+</Project>
